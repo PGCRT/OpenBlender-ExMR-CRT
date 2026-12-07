@@ -1,0 +1,393 @@
+{
+  "1": {
+    "inputs": {
+      "file": "twitter-video-2096338070085767641-1080p.mp4",
+      "video-preview": ""
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Load Video",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "2": {
+    "inputs": {
+      "start_time": 0,
+      "duration": 5,
+      "strict_duration": false,
+      "video": [
+        "19",
+        0
+      ]
+    },
+    "class_type": "Video Slice",
+    "_meta": {
+      "title": "Trim Video (5s Cap)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "3": {
+    "inputs": {},
+    "class_type": "CRTAutoDLExMRModel",
+    "_meta": {
+      "title": "ExMR Model (CRT AutoDL)",
+      "ver": "unknown"
+    }
+  },
+  "4": {
+    "inputs": {
+      "model_name": "Sapiens2-1B (Balanced / Accurate)"
+    },
+    "class_type": "CRTAutoDLExMRKeypointModel",
+    "_meta": {
+      "title": "ExMR 2D Keypoints Model (CRT AutoDL)",
+      "ver": "unknown"
+    }
+  },
+  "5": {
+    "inputs": {
+      "model_name": "YOLO11m (Fast / Balanced)"
+    },
+    "class_type": "CRTAutoDLExMRDetector",
+    "_meta": {
+      "title": "ExMR Person Detector YOLO11 (CRT AutoDL)",
+      "ver": "unknown"
+    }
+  },
+  "6": {
+    "inputs": {},
+    "class_type": "CRTAutoDLExMRHamerModel",
+    "_meta": {
+      "title": "ExMR HaMeR Hand Model (CRT AutoDL)",
+      "ver": "unknown"
+    }
+  },
+  "7": {
+    "inputs": {
+      "model_name": "INT8 ConvRot"
+    },
+    "class_type": "CRTAutoDLExMRSAM3DBody",
+    "_meta": {
+      "title": "ExMR SAM 3D Body Backbone (CRT AutoDL)",
+      "ver": "unknown"
+    }
+  },
+  "8": {
+    "inputs": {},
+    "class_type": "CRTAutoDLExMRBodyModels",
+    "_meta": {
+      "title": "ExMR SMPL-X & MANO Setup (CRT AutoDL)",
+      "ver": "unknown"
+    }
+  },
+  "9": {
+    "inputs": {
+      "exmr_weights": [
+        "3",
+        0
+      ],
+      "pose_model": [
+        "4",
+        0
+      ],
+      "detector": [
+        "5",
+        0
+      ],
+      "hamer_model": [
+        "6",
+        0
+      ],
+      "sam3d_body": [
+        "7",
+        0
+      ],
+      "body_models": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "CRTExMRAssembleModels",
+    "_meta": {
+      "title": "ExMR Assemble Models (CRT)",
+      "ver": "unknown"
+    }
+  },
+  "10": {
+    "inputs": {
+      "static_cam": false,
+      "snap_to_ground": true,
+      "smoothing": "global",
+      "fps30": false,
+      "start_sec": 0,
+      "end_sec": 0,
+      "focal_length_mm": 0,
+      "export_fps": 0,
+      "filename_prefix": "exmr/exmr_motion",
+      "video_path": "",
+      "input_fps": 30,
+      "fov_vertical_deg": [
+        "22",
+        0
+      ],
+      "exmr_models": [
+        "9",
+        0
+      ],
+      "video": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CRTExMRRunVideo",
+    "_meta": {
+      "title": "ExMR Video to 3D Motion (CRT)",
+      "ver": "unknown"
+    }
+  },
+  "11": {
+    "inputs": {
+      "space": "global",
+      "export_fps": 0,
+      "filename_prefix": "3d/exmr_rig",
+      "exmr_results": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "CRTExMRExportGLB",
+    "_meta": {
+      "title": "ExMR Export Skinned GLB (CRT)",
+      "ver": "unknown"
+    }
+  },
+  "12": {
+    "inputs": {
+      "filename_prefix": "3d/exmr_rig",
+      "viewport_state": {
+        "image": "",
+        "mask": "",
+        "normal": "",
+        "camera_info": {
+          "position": {
+            "x": 5.257047391553705,
+            "y": 4.65184081280786,
+            "z": 8.713563158186414
+          },
+          "target": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "zoom": 1,
+          "cameraType": "perspective",
+          "quaternion": {
+            "x": -0.20494966411038773,
+            "y": 0.26196998989261,
+            "z": 0.057036636994673526,
+            "w": 0.9413363806934494
+          },
+          "fov": 35,
+          "aspect": 0.9990243902439025,
+          "near": 0.01,
+          "far": 10000,
+          "frustum": {
+            "left": -5,
+            "right": 5,
+            "top": 5,
+            "bottom": -5
+          }
+        },
+        "recording": "",
+        "model_3d_info": [
+          {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "quaternion": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        ]
+      },
+      "width": 1024,
+      "height": 1025,
+      "model_3d": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "Save3DAdvanced",
+    "_meta": {
+      "title": "Save 3D (Advanced)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "13": {
+    "inputs": {},
+    "class_type": "CRTAutoDLPixal3DMoGeModel",
+    "_meta": {
+      "title": "MoGe-3 Model (CRT AutoDL)",
+      "aux_id": "plugcrypt/CRT-Nodes",
+      "ver": "6b8c97f59c30b0d04b49f40e1b666ae93c72a458"
+    }
+  },
+  "14": {
+    "inputs": {
+      "resolution_level": 9,
+      "fov_x_degrees": 0,
+      "batch_size": 1,
+      "force_projection": true,
+      "apply_mask": true,
+      "refine_steps": 3,
+      "moge_model": [
+        "13",
+        0
+      ],
+      "image": [
+        "17",
+        0
+      ]
+    },
+    "class_type": "MoGeInference",
+    "_meta": {
+      "title": "Run MoGe-3 Inference (Frame 0)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "15": {
+    "inputs": {
+      "axis": "vertical",
+      "unit": "degrees",
+      "moge_geometry": [
+        "14",
+        0
+      ]
+    },
+    "class_type": "MoGeGeometryToFOV",
+    "_meta": {
+      "title": "Get FoV from MoGe Geometry",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "16": {
+    "inputs": {
+      "video": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "Get Video Components",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "17": {
+    "inputs": {
+      "batch_index": 0,
+      "length": 1,
+      "image": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "ImageFromBatch",
+    "_meta": {
+      "title": "Frame 0 Only (MoGe-3 FoV)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "18": {
+    "inputs": {
+      "start_time": 0,
+      "duration": 0.1,
+      "strict_duration": false,
+      "video": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "Video Slice",
+    "_meta": {
+      "title": "First 0.1s Only (Low RAM)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "19": {
+    "inputs": {
+      "max_megapixels": 1,
+      "video": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "CRTExMRResizeVideo",
+    "_meta": {
+      "title": "Limit Video to 1 MP (Before Trim)",
+      "ver": "unknown"
+    }
+  },
+  "20": {
+    "inputs": {
+      "value": true
+    },
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "Use MoGe-3 FoV (Toggle)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "21": {
+    "inputs": {
+      "value": 0
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "MoGe Off (0 = ExMR Default)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  },
+  "22": {
+    "inputs": {
+      "switch": [
+        "20",
+        0
+      ],
+      "on_false": [
+        "21",
+        0
+      ],
+      "on_true": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "MoGe-3 Logic Gate (Lazy)",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.0"
+    }
+  }
+}

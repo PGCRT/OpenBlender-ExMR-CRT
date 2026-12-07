@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.part
+.ffmpeg_bin/
+dpvo/
+body_models/smplx/SMPLX_NEUTRAL.npz
+.DS_Store
+Thumbs.db

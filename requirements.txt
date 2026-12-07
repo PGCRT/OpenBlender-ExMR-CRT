@@ -1,0 +1,13 @@
+# Minimal additional Python packages for OpenBlender-ExMR-CRT on top of ComfyUI Portable
+# Note: `hamer` and `sapiens2` are installed with `--no-deps` by `install.py`
+# (and auto-bootstrapped on first run if missing).
+smplx>=0.1.28
+lap>=0.5.12
+pycolmap>=3.10.0
+prettytable>=3.10.0
+termcolor>=2.4.0
+yacs>=0.1.8
+roma>=1.5.0
+trimesh>=4.0.0
+ultralytics>=8.3.0
+imageio-ffmpeg>=0.5.1
